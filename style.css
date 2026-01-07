@@ -1,0 +1,684 @@
+/* Original Simple Todo App Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.title-section {
+    flex: 1;
+    text-align: center;
+}
+
+.user-display {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.dark-mode-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Search Section */
+.search-section {
+    padding: 15px;
+    background: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 16px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 10px 10px 45px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Input Section */
+.input-section {
+    padding: 20px;
+    background: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+#taskDescription {
+    flex: 1;
+    min-width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    margin-top: 10px;
+}
+
+#taskDescription:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.category-select,
+.priority-select,
+.date-input {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Add Button */
+#addBtn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#addBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Controls Bar */
+.controls-bar {
+    padding: 15px;
+    background: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sort-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-select {
+    padding: 8px 15px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.import-btn,
+.export-btn {
+    padding: 8px 20px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.import-btn:hover,
+.export-btn:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+    transform: translateY(-2px);
+}
+
+/* Filters */
+.filters {
+    padding: 15px;
+    background: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+}
+
+.filter-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.filter-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.filter-btn,
+.category-filter-btn,
+.priority-filter-btn {
+    padding: 8px 16px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.category-filter-btn:hover,
+.priority-filter-btn:hover {
+    background: #f0f0f0;
+}
+
+.filter-btn.active,
+.category-filter-btn.active,
+.priority-filter-btn.active {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-item i {
+    font-size: 1.2rem;
+    color: #667eea;
+}
+
+.stats span {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Task List */
+.task-list {
+    list-style: none;
+    padding: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.task-item:hover {
+    border-color: #667eea;
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+    transform: translateX(5px);
+}
+
+.task-item.completed {
+    opacity: 0.6;
+}
+
+/* Actions */
+.actions {
+    padding: 20px;
+    background: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.clear-btn,
+.clear-all-btn {
+    padding: 10px 25px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.clear-btn:hover {
+    background: #f39c12;
+    color: white;
+    border-color: #f39c12;
+}
+
+.clear-all-btn:hover {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+/* Button Icons */
+button i {
+    margin-right: 5px;
+}
+
+.filter-label i {
+    margin-right: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .input-section {
+        flex-direction: column;
+    }
+    
+    #taskInput {
+        min-width: 100%;
+    }
+}
+
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+body.dark-mode .container {
+    background: #0f3460;
+    color: #e5e5e5;
+}
+
+body.dark-mode header {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+}
+
+body.dark-mode .search-section,
+body.dark-mode .input-section,
+body.dark-mode .controls-bar,
+body.dark-mode .filters,
+body.dark-mode .stats,
+body.dark-mode .actions {
+    background: #16213e;
+    border-color: #1a1a2e;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #1a1a2e;
+    color: #e5e5e5;
+    border-color: #0f3460;
+}
+
+body.dark-mode .task-item {
+    background: #1a1a2e;
+    border-color: #0f3460;
+    color: #e5e5e5;
+}
+
+body.dark-mode .filter-btn,
+body.dark-mode .category-filter-btn,
+body.dark-mode .priority-filter-btn,
+body.dark-mode .import-btn,
+body.dark-mode .export-btn,
+body.dark-mode .clear-btn,
+body.dark-mode .clear-all-btn {
+    background: #1a1a2e;
+    color: #e5e5e5;
+    border-color: #0f3460;
+}
+
+body.dark-mode .filter-label,
+body.dark-mode .sort-section label {
+    color: #e5e5e5;
+}
+
+
+/* ========== ANIMATIONS AND SMOOTH EFFECTS ========== */
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+    }
+}
+
+/* Glow animation */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.8), 0 0 30px rgba(102, 126, 234, 0.6);
+    }
+}
+
+/* Rotate animation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Scale animation */
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Apply animations to elements */
+.container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+header {
+    animation: slideInLeft 0.8s ease-out;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite, slideInLeft 0.8s ease-out;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+header h1 {
+    animation: bounce 1s ease-in-out;
+}
+
+.task-item {
+    animation: slideInLeft 0.4s ease-out;
+    transition: all 0.3s ease;
+}
+
+.task-item:hover {
+    transform: translateX(10px) scale(1.02);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+#addBtn {
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+}
+
+#addBtn:hover {
+    transform: scale(1.1) translateY(-3px);
+    animation: glow 1.5s ease-in-out infinite;
+}
+
+.filter-btn,
+.category-filter-btn,
+.priority-filter-btn {
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.category-filter-btn:hover,
+.priority-filter-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.filter-btn.active,
+.category-filter-btn.active,
+.priority-filter-btn.active {
+    animation: scaleIn 0.3s ease-out;
+}
+
+.stat-item {
+    animation: fadeIn 0.8s ease-out;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: scale(1.1);
+}
+
+.stat-item i {
+    animation: rotate 20s linear infinite;
+    display: inline-block;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    animation: pulse 0.5s ease-out;
+}
+
+.import-btn:hover,
+.export-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.clear-btn:hover,
+.clear-all-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Task list scroll animation */
+.task-list {
+    scroll-behavior: smooth;
+}
+
+/* Loading animation for new tasks */
+.task-item-new {
+    animation: slideInLeft 0.5s ease-out, glow 1s ease-out;
+}
+
+/* Icon animations */
+button i,
+.filter-label i {
+    transition: transform 0.3s ease;
+}
+
+button:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Checkbox animation */
+input[type="checkbox"] {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+    transform: scale(1.2);
+}
+
+/* Search input animation */
+.search-input {
+    transition: all 0.4s ease;
+}
+
+.search-input:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Footer animation */
+footer {
+    animation: fadeIn 1s ease-out 0.5s both;
+}
+
+footer:hover {
+    transform: scale(1.02);
+}
+
+/* Dark mode toggle animation */
+.dark-mode-toggle {
+    transition: all 0.3s ease;
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth transitions for dark mode */
+body,
+.container,
+header,
+.task-item,
+input,
+select,
+textarea,
+button {
+    transition: all 0.4s ease;
+}

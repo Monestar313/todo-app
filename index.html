@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=animated2000">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <label class="dark-mode-toggle">
+                    <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+                    <span class="toggle-label"><i class="fas fa-moon"></i> Dark Mode</span>
+                </label>
+                <div class="title-section">
+                    <h1><i class="fas fa-tasks"></i> Task Management System</h1>
+                    <p class="subtitle">Professional Task Organization & Tracking</p>
+                </div>
+                <div id="userDisplay" class="user-display"></div>
+            </div>
+        </header>
+
+        <div class="search-section">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search tasks..." class="search-input" />
+            </div>
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter task title..." />
+            <textarea id="taskDescription" placeholder="Add description (optional)..." rows="2" style="flex:1;min-width:100%;padding:12px;border:2px solid #ddd;border-radius:5px;font-size:14px;font-family:inherit;resize:vertical;margin-top:10px;"></textarea>
+            <select id="categorySelect" class="category-select">
+                <option value="General"><i class="fas fa-folder"></i> General</option>
+                <option value="Work"><i class="fas fa-briefcase"></i> Work</option>
+                <option value="Personal"><i class="fas fa-user"></i> Personal</option>
+                <option value="Shopping"><i class="fas fa-shopping-cart"></i> Shopping</option>
+                <option value="Health"><i class="fas fa-heartbeat"></i> Health</option>
+                <option value="Study"><i class="fas fa-graduation-cap"></i> Study</option>
+            </select>
+            <select id="prioritySelect" class="priority-select">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+            <input type="date" id="dueDateInput" class="date-input" />
+            <button id="addBtn" onclick="handleTaskSubmit()"><i class="fas fa-plus-circle"></i> Add Task</button>
+            <button id="cancelBtn" class="cancel-btn" onclick="cancelEdit()" style="display: none;">Cancel</button>
+        </div>
+
+        <div class="controls-bar">
+            <div class="sort-section">
+                <label for="sortSelect"><i class="fas fa-sort"></i> Sort by:</label>
+                <select id="sortSelect" onchange="changeSortOrder(this.value)" class="sort-select">
+                    <option value="date">Date Created</option>
+                    <option value="priority">Priority Level</option>
+                    <option value="category">Category</option>
+                    <option value="dueDate">Due Date</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button class="import-btn" onclick="importTasks()"><i class="fas fa-file-import"></i> Import</button>
+                <button class="export-btn" onclick="exportTasks()"><i class="fas fa-file-export"></i> Export</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <span class="filter-label"><i class="fas fa-filter"></i> Status:</span>
+                <button class="filter-btn active" onclick="filterTasks('all')"><i class="fas fa-list"></i> All Tasks</button>
+                <button class="filter-btn" onclick="filterTasks('active')"><i class="fas fa-circle"></i> Active</button>
+                <button class="filter-btn" onclick="filterTasks('completed')"><i class="fas fa-check-circle"></i> Completed</button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label"><i class="fas fa-tags"></i> Category:</span>
+                <button class="category-filter-btn active" onclick="filterByCategory('all')">All</button>
+                <button class="category-filter-btn" onclick="filterByCategory('Work')"><i class="fas fa-briefcase"></i> Work</button>
+                <button class="category-filter-btn" onclick="filterByCategory('Personal')"><i class="fas fa-user"></i> Personal</button>
+                <button class="category-filter-btn" onclick="filterByCategory('Shopping')"><i class="fas fa-shopping-cart"></i> Shopping</button>
+                <button class="category-filter-btn" onclick="filterByCategory('Health')"><i class="fas fa-heartbeat"></i> Health</button>
+                <button class="category-filter-btn" onclick="filterByCategory('Study')"><i class="fas fa-graduation-cap"></i> Study</button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label"><i class="fas fa-flag"></i> Priority:</span>
+                <button class="priority-filter-btn active" onclick="filterByPriority('all')">All</button>
+                <button class="priority-filter-btn" onclick="filterByPriority('high')"><i class="fas fa-exclamation-circle"></i> High</button>
+                <button class="priority-filter-btn" onclick="filterByPriority('medium')"><i class="fas fa-minus-circle"></i> Medium</button>
+                <button class="priority-filter-btn" onclick="filterByPriority('low')"><i class="fas fa-arrow-circle-down"></i> Low</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span id="totalTasks">Total: 0</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-spinner"></i>
+                <span id="activeTasks">Active: 0</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-check-double"></i>
+                <span id="completedTasks">Completed: 0</span>
+            </div>
+        </div>
+
+        <ul id="taskList" class="task-list">
+            <!-- Tasks will be dynamically added here -->
+        </ul>
+
+        <div class="actions">
+            <button class="clear-btn" onclick="clearCompleted()"><i class="fas fa-eraser"></i> Clear Completed</button>
+            <button class="clear-all-btn" onclick="clearAll()"><i class="fas fa-trash-alt"></i> Clear All Tasks</button>
+        </div>
+    </div>
+
+    <footer style="text-align:center;padding:20px;background:rgba(255,255,255,0.1);color:white;margin-top:20px;border-radius:10px;font-size:14px;">
+        <p style="margin:0;">Made by <strong>Abdullah Mohammed</strong> ❤️</p>
+        <p style="margin:5px 0 0 0;font-size:12px;opacity:0.8;">Task Management System © 2026</p>
+    </footer>
+
+    <script src="simple-app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
