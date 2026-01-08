@@ -187,7 +187,7 @@ Fully responsive design that works on:
 
 ## 👨‍💻 Author
 
-Created with ❤️ by [Your Name]
+Created with ❤️ by [Abdullah-AlQaisi]
 
 ## 📄 License
 
