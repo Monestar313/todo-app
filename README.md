@@ -47,7 +47,7 @@ A beautiful, feature-rich to-do list web application with user authentication an
 
 ## 🚀 Live Demo
 
-[View Live Demo](https://yourusername.github.io/todo-app/)
+[View Live Demo](https://Monestar313.github.io/todo-app/)
 
 ## 📁 Project Structure
 
